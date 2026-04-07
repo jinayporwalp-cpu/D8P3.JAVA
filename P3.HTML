@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>java script static methods</h2>
+    <p>a static method is created with the "static" keyword and can only call the method on the class itself </p>
+    <p id="hello"></p>
+    <p id="hi"></p>
+    <p id="welcome"></p>
+    <script>
+        class student {
+            constructor(name){
+                this.studentname = name;
+            
+        }
+
+        static hello() {
+            //static method return "hello"
+            return "hello world";
+        } 
+        static welcome (x) {
+            return "welcome " + x.studentname;
+        }
+        hi() {
+            return "hi " + this.studentname;
+        }
+        }
+
+    my name=new student("jinay");
+    //call 'hello' on the class student and not on the 'my name' object because hello is a static method
+    document.getElementById("hello").innerHTML = student.hello();
+    // call 'hi' on the 'my name' object because hi is not a static method
+    document.getElementById("hi").innerHTML = my name.hi();
+    // call 'welcome' on the class student and pass the 'my name' object because welcome is a static method
+    document.getElementById("welcome").innerHTML = student.welcome(my name);
+    </script>
+</body>
+</html>
